@@ -1,6 +1,6 @@
 <div align="center">
 
-# Frosted Glass
+# FrostedGlass
 
 [![tests](https://github.com/itsasifme/rainmeter-frosted-glass-widgets/actions/workflows/tests.yml/badge.svg)](https://github.com/itsasifme/rainmeter-frosted-glass-widgets/actions/workflows/tests.yml)
 [![release](https://img.shields.io/github/v/release/itsasifme/rainmeter-frosted-glass-widgets)](../../releases/latest)
@@ -11,7 +11,7 @@
 Frosted glass widgets for [Rainmeter](https://www.rainmeter.net/) on Windows.<br>
 Each card blurs whatever is behind it and is a separate skin, so you can move, hide or rearrange any of them.
 
-![Frosted Glass preview: the cards with bars, then with graphs on the CPU and Network cards](screenshots/preview.gif)
+![FrostedGlass preview: the cards with bars, then with graphs on the CPU and Network cards](screenshots/preview.gif)
 
 </div>
 
@@ -102,8 +102,8 @@ Windows doesn't share CPU temperature or GPU power, so `CPU sensors` and `GPU se
 Right-click either card > **Set up sensors…** and allow the admin prompt. The setup:
 
 1. Downloads LibreHardwareMonitor and [PawnIO](https://github.com/namazso/PawnIO) (the signed driver it uses to read the CPU) and checks both against fixed checksums.
-2. Installs PawnIO and copies the library and `@Resources\sensors.ps1` to `C:\Program Files\Frosted Glass Sensors`, where only an admin can change them.
-3. Adds a **Frosted Glass Sensors** task that starts the reader at logon, and starts it now.
+2. Installs PawnIO and copies the library and `@Resources\sensors.ps1` to `C:\Program Files\FrostedGlass Sensors`, where only an admin can change them.
+3. Adds a **FrostedGlass Sensors** task that starts the reader at logon, and starts it now.
 
 The reader writes `%APPDATA%\Rainmeter\FrostedGlass-Sensors.txt` every 2 seconds. A value your PC doesn't report shows `--`. The RAM bus clock is half the RAM speed, so it needs no setup. To remove the reader, run `@Resources\sensors-setup.ps1 -Uninstall` (PawnIO stays, as other programs may use it).
 
