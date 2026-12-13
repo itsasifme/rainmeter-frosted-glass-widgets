@@ -132,6 +132,15 @@ This checks file encodings, line endings, that every variable a skin uses is def
 
 The file is written to `dist\`.
 
+To publish a release, push a tag with the version:
+
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+GitHub Actions (`.github/workflows/release.yml`) runs the checks, builds `Frosted Glass Widgets 1.0.0.rmskin` and attaches it to a new release on the Releases page.
+
 ## Credits
 
 - [Comfortaa](https://github.com/alexeiva/comfortaa) font by Johan Aakerlund, under the SIL Open Font License (see `@Resources\Fonts\Comfortaa-OFL.txt`)
