@@ -59,7 +59,7 @@ local LOCK_SECONDS = 120 -- a restore that has not finished by then is treated a
 
 -- What to do on load, from the bytes of Settings.inc and of the saved copy (nil when missing):
 -- 'restore' copy the saved values into a freshly installed file
--- 'fresh'   first install, nothing saved yet: just mark the file as seen
+-- 'fresh'   first install, nothing saved yet: mark the file as seen and load every card
 -- 'save'    keep a copy of the current settings
 -- 'none'    the copy is up to date. Global so the tests can call it.
 function KeepAction(settings, copy)
@@ -99,6 +99,9 @@ function KeepSettings()
         local seen = settings:sub(1, at - 1) .. KEPT .. settings:sub(at + #FRESH)
         writeBytes(file, seen)
         writeBytes(copy, seen)
+        -- the package loads only the Welcome card, so updates keep your cards as they are;
+        -- on the very first install, load the layout with every card
+        SKIN:Bang('!LoadLayout', 'Frosted Glass')
     elseif action == 'restore' and SKIN:GetMeasure('MeasureKeepSettings') then
         -- every card loads at once: only the first one runs the restore
         local lock = copy .. '.lock'
