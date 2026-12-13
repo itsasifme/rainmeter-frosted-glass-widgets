@@ -83,7 +83,7 @@ Open `Documents\Rainmeter\Skins\FrostedGlass\@Resources\Settings.inc` in any tex
 
 Comfortaa covers Latin, Greek and Cyrillic letters. When a city, weather condition, day name or ISP name uses another script, that card switches to a font that comes with Windows: Yu Gothic UI for Japanese, Microsoft YaHei UI for Chinese, Malgun Gothic for Korean, Nirmala UI for Bengali, Hindi and other Indian scripts, Leelawadee UI for Thai, and Segoe UI for the rest. If you install a rounded font for your language, such as M PLUS Rounded 1c, put its name in the matching `Font...` setting.
 
-Anurati only has English letters, so the clock uses the same fallback fonts for day names in other languages.
+The clock's day name uses Bruno Ace (or Anurati), which only have English letters, so the clock uses the same fallback fonts for day names in other languages.
 Colors and text sizes live in `@Resources\Card.inc` for the cards and in `Clock\Clock.ini` for the clock.
 
 ## Live blur
@@ -108,9 +108,9 @@ To remove it, run `@Resources\sensors-setup.ps1 -Uninstall`. That removes the ta
 
 The default GPU card reads the temperature of NVIDIA cards straight from the NVIDIA driver, with no setup.
 
-## Anurati font for the day name (optional)
+## Day name font
 
-The clock in the preview uses the [Anurati](https://befonts.com/anurati-font.html) font by Emmeran Richard. Its license doesn't allow sharing it, so it isn't included. If you want it, download it yourself (free for personal use), put `Anurati.otf` in `@Resources\Fonts` and refresh the clock. Without it the clock uses Comfortaa.
+The clock's day name uses [Bruno Ace](https://fonts.google.com/specimen/Bruno+Ace), which comes with the widgets. If you prefer the [Anurati](https://befonts.com/anurati-font.html) font by Emmeran Richard, download it yourself (free for personal use; its license doesn't allow sharing it, so it isn't included), put `Anurati.otf` in `@Resources\Fonts` and refresh the clock. The clock then uses Anurati instead.
 
 ## Tests
 
@@ -131,10 +131,11 @@ The file is written to `dist\`.
 ## Credits
 
 - [Comfortaa](https://github.com/alexeiva/comfortaa) font by Johan Aakerlund, under the SIL Open Font License (see `@Resources\Fonts\Comfortaa-OFL.txt`)
+- [Bruno Ace](https://github.com/googlefonts/Bruno-ace) font by The Bruno Ace Project Authors, under the SIL Open Font License (see `@Resources\Fonts\BrunoAce-OFL.txt`)
 - Weather data and city search from [Open-Meteo](https://open-meteo.com) (CC BY 4.0)
 - Public IP and provider from [ipinfo.io](https://ipinfo.io)
 - Weather icons were drawn for this project
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The Comfortaa font keeps its own license.
+MIT, see [LICENSE](LICENSE). The Comfortaa and Bruno Ace fonts keep their own licenses.
