@@ -38,4 +38,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $version = $env:GITHUB_REF_NAME.TrimStart('v')
-          gh release create $env:GITHUB_REF_NAME "dist\Frosted Glass Widgets $version.rmskin" --title $version --generate-notes
+          gh release create $env:GITHUB_REF_NAME "dist\Frosted Glass Widgets $version.rmskin" --title $env:GITHUB_REF_NAME --generate-notes
