@@ -16,8 +16,10 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$TaskName = 'Frosted Glass Sensors'
-$Folder = Join-Path $env:ProgramFiles 'Frosted Glass Sensors'
+$TaskName = 'FrostedGlass Sensors'
+$Folder = Join-Path $env:ProgramFiles 'FrostedGlass Sensors'
+# the name version 1.0.0 used; setting up again or uninstalling removes it too
+$OldName = 'Frosted Glass Sensors'
 $LhmUrl = 'https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/download/v0.9.6/LibreHardwareMonitor.zip'
 $LhmHash = '086d9f1b5a99e643edc2cfaaac16051685b551e4c5ac0b32a57c58c0e529c001'
 $PawnUrl = 'https://github.com/namazso/PawnIO.Setup/releases/download/2.2.0/PawnIO_setup.exe'
@@ -45,19 +47,23 @@ function Get-Checked($url, $hash, $file) {
 }
 
 function Remove-Reader {
-    if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) {
-        Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
-        Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false
+    foreach ($name in $TaskName, $OldName) {
+        if (Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue) {
+            Stop-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
+            Unregister-ScheduledTask -TaskName $name -Confirm:$false
+        }
     }
-    # the task may still be closing the script
-    Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" |
-        Where-Object { $_.CommandLine -like "*$Folder*sensors.ps1*" } |
-        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-    if (Test-Path $Folder) { Remove-Item $Folder -Recurse -Force }
+    foreach ($dir in $Folder, (Join-Path $env:ProgramFiles $OldName)) {
+        # the task may still be closing the script
+        Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" |
+            Where-Object { $_.CommandLine -like "*$dir*sensors.ps1*" } |
+            ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+        if (Test-Path $dir) { Remove-Item $dir -Recurse -Force }
+    }
 }
 
 try {
-    Write-Host 'Frosted Glass sensors'
+    Write-Host 'FrostedGlass sensors'
     if ($Uninstall) {
         Remove-Reader
         Remove-Item $Out -ErrorAction SilentlyContinue
@@ -106,7 +112,7 @@ try {
     $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
         -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1)
     Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Principal $principal `
-        -Settings $settings -Description 'Reads CPU and GPU sensors for the Frosted Glass Rainmeter cards.' | Out-Null
+        -Settings $settings -Description 'Reads CPU and GPU sensors for the FrostedGlass Rainmeter cards.' | Out-Null
     Start-ScheduledTask -TaskName $TaskName
     Write-Host 'Done. The cards show the values within a few seconds.'
 } catch {
