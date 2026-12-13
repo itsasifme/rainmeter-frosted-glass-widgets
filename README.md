@@ -11,7 +11,7 @@
 Frosted glass widgets for [Rainmeter](https://www.rainmeter.net/) on Windows.<br>
 Each card blurs whatever is behind it and is a separate skin, so you can move, hide or rearrange any of them.
 
-![Frosted Glass preview](screenshots/preview.png)
+![Frosted Glass preview: the cards with bars, then with graphs on the CPU and Network cards](screenshots/preview.gif)
 
 </div>
 
