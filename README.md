@@ -23,7 +23,7 @@ Everything is read from your own PC, so nothing needs to be typed in by hand.
 2. Download `Frosted Glass Widgets x.x.x.rmskin` from the [Releases](../../releases) page.
 3. Double-click it and press **Install**.
 
-The first time, every card and the clock load. When you install a newer version later, your cards stay as you set them up: the same versions in the same places, with your settings kept.
+The first time, every card and the clock load. When you install a newer version later, your cards stay as you set them up: the same versions in the same places, with your settings kept. Rainmeter moves the old skin folder to `Skins\@Backup`, so anything you added to it yourself, like the Anurati font, is found there.
 
 The cards line up on the right side of the screen, 16 px from the edge, and the clock sits at the top center. Drag any of them wherever you like. When you drop a card, it lines up with the edges of the other cards, keeps an even 8 px gap next to a nearby card, and keeps 16 px from the screen edges. When you switch a card to a taller or shorter version or turn its graph on or off, the cards under it move to keep the gaps even. Otherwise cards never move on their own. To put the cards back in their column, right-click any card and choose **Custom skin actions > Reset card positions**.
 
@@ -59,6 +59,7 @@ Right-click any card and open **Custom skin actions** for quick settings: **Sett
 Clicks: the CPU, GPU and Apps cards open Task Manager, and each drive on the Storage card opens that drive in File Explorer.
 
 The CPU and GPU cards need a few hardware facts (RAM type, cores, VRAM). The CPU card reads them once with PowerShell and saves them in `%TEMP%\FrostedGlass-sysinfo.txt`, and the GPU card reads that file, so PowerShell starts only once.
+
 ## Settings
 
 Open `Documents\Rainmeter\Skins\FrostedGlass\@Resources\Settings.inc` in any text editor. Save the file, then right-click a card and choose **Refresh skin**.
@@ -81,12 +82,13 @@ Open `Documents\Rainmeter\Skins\FrostedGlass\@Resources\Settings.inc` in any tex
 | `FontJapanese`, `FontChinese`, `FontKorean`, `FontIndic`, `FontThai`, `FontOther` | Fonts for text Comfortaa can't show (see below). |
 | `FallbackWeight` | Weight of those fonts. 300 is light, close to Comfortaa's thin look. |
 
+Colors and text sizes live in `@Resources\Card.inc` for the cards and in `Clock\Clock.ini` for the clock.
+
 ## Other languages
 
 Comfortaa covers Latin, Greek and Cyrillic letters. When a city, weather condition, day name or ISP name uses another script, that card switches to a font that comes with Windows: Yu Gothic UI for Japanese, Microsoft YaHei UI for Chinese, Malgun Gothic for Korean, Nirmala UI for Bengali, Hindi and other Indian scripts, Leelawadee UI for Thai, and Segoe UI for the rest. If you install a rounded font for your language, such as M PLUS Rounded 1c, put its name in the matching `Font...` setting.
 
 The clock's day name uses Bruno Ace (or Anurati), which only have English letters, so the clock uses the same fallback fonts for day names in other languages.
-Colors and text sizes live in `@Resources\Card.inc` for the cards and in `Clock\Clock.ini` for the clock.
 
 ## Live blur
 
@@ -112,7 +114,7 @@ The default GPU card reads the temperature of NVIDIA cards straight from the NVI
 
 ## Day name font
 
-The clock's day name uses [Bruno Ace](https://fonts.google.com/specimen/Bruno+Ace), which comes with the widgets. If you prefer the [Anurati](https://befonts.com/anurati-font.html) font by Emmeran Richard, download it yourself (free for personal use; its license doesn't allow sharing it, so it isn't included), put `Anurati.otf` in `@Resources\Fonts` and refresh the clock. The clock then uses Anurati instead.
+The clock's day name uses [Bruno Ace](https://fonts.google.com/specimen/Bruno+Ace), which comes with the widgets. If you prefer the [Anurati](https://befonts.com/anurati-font.html) font by Emmeran Richard, download it yourself (free for personal use; its license doesn't allow sharing it, so it isn't included), put `Anurati.otf` in `@Resources\Fonts` and refresh the clock. The clock then uses Anurati instead. A new install replaces the skin folder, so copy the font back after each update.
 
 ## Tests
 
@@ -120,7 +122,7 @@ The clock's day name uses [Bruno Ace](https://fonts.google.com/specimen/Bruno+Ac
 .\tests\check.ps1
 ```
 
-This checks file encodings, line endings, that every variable a skin uses is defined, that every setting is in this README, and that nothing personal ended up in the files. For every card and each of its versions (`tests\cards.ps1`) it checks the right-click menu, that every measure and meter it names exists, that the window and the glass are the same height, that the graph has a line and a color for each bar and hides the bars, that the rows move down under the graph, that the README lists the version and that the layout starts with the default one. It also runs the Lua unit tests in `tests\` (weather data and icons, Apps and Storage card layout, sensor values, card snapping, right-click settings, the hardware info cache) when [LuaJIT](https://luajit.org/) or Lua 5.1 is installed. To run only those: `luajit tests/run.lua`. GitHub Actions runs the same checks on every push (`.github/workflows/tests.yml`).
+This checks file encodings, line endings, that every variable a skin uses is defined, that every setting is in this README, and that nothing personal ended up in the files. For every card and each of its versions (`tests\cards.ps1`) it checks the right-click menu, that every measure and meter it names exists, that the window and the glass are the same height, that the graph has a line and a color for each bar and hides the bars, that the rows move down under the graph, that the README lists the version and that the layout starts with the default one. It checks that your settings come back after a new install (`tests\keep.ps1`). It also runs the Lua unit tests in `tests\` (weather data and icons, Apps and Storage card layout, sensor values, card snapping, right-click settings, the hardware info cache) when [LuaJIT](https://luajit.org/) or Lua 5.1 is installed. To run only those: `luajit tests/run.lua`. GitHub Actions runs the same checks on every push (`.github/workflows/tests.yml`).
 
 ## Building the .rmskin
 
