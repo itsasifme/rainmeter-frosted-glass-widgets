@@ -123,7 +123,7 @@ luajit tests/run.lua        # only the Lua unit tests
 
 `check.ps1` checks file encodings and line endings, that every variable is defined, that every setting and card version is in this README, and that nothing personal is in the files. For every card version (`tests\cards.ps1`) it checks the menu, measures, meters, window size, graph and layout. It also checks that your settings come back after an install (`tests\keep.ps1`) and runs the Lua tests when [LuaJIT](https://luajit.org/) or Lua 5.1 is installed. GitHub Actions runs it on every push.
 
-To publish a release, push a version tag. GitHub Actions (`release.yml`) runs the checks, builds the `.rmskin` and attaches it to a new release:
+To publish a release, push a version tag. GitHub Actions (`release.yml`) runs the checks, builds the `.rmskin` and attaches it to a new release. The description comes from `.github\release-template.md`, with a "What's new" list made from the Feature, Add, Update, Fix and Remove commits since the last tag (`.github\release-notes.ps1`):
 
 ```powershell
 git tag v1.0.0
