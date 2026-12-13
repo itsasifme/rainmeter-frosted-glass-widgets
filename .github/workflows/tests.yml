@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # LuaJIT for the Lua unit tests (built with the Visual Studio compiler)
+      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: leafo/gh-actions-lua@v11
+        with:
+          luaVersion: luajit-openresty
+
+      # check.ps1 skips the Lua tests when no Lua is found, so make sure it is there
+      - name: Lua is installed
+        shell: powershell
+        run: Get-Command luajit, lua -ErrorAction SilentlyContinue | Select-Object -First 1 | ForEach-Object { $_.Source }; if (-not (Get-Command luajit, lua -ErrorAction SilentlyContinue)) { exit 1 }
+
+      - name: Skin checks and Lua tests
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\check.ps1
