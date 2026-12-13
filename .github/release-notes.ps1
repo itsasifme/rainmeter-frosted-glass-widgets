@@ -36,9 +36,8 @@ $lines = foreach ($group in $groups.Keys) {
 }
 $changes = if ($lines) { ($lines -join "`n").TrimEnd() } else { 'Small fixes and updates behind the scenes.' }
 
-# GitHub turns the spaces in an uploaded file name into dots
 $version = $Tag.TrimStart('v')
-$file = "Frosted.Glass.Widgets.$version.rmskin"
+$file = "FrostedGlass-Widgets-$version.rmskin"
 
 $notes = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'release-template.md'))
 $notes = $notes.Replace('{{TAG}}', $Tag).Replace('{{FILE}}', $file).Replace('{{CHANGES}}', $changes)
