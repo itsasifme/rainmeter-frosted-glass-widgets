@@ -1,4 +1,4 @@
-# Prints hardware facts for the Frosted Glass cards, one line: VRAM bytes|RAM MT/s|RAM type|logical cores|CPU name|GPU name|physical cores|swap bytes
+# Prints hardware facts for the FrostedGlass cards, one line: VRAM bytes|RAM MT/s|RAM type|logical cores|CPU name|GPU name|physical cores|swap bytes
 $vram = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0*' -ErrorAction SilentlyContinue |
     Where-Object { $_.'HardwareInformation.qwMemorySize' } |
     Measure-Object -Property 'HardwareInformation.qwMemorySize' -Maximum).Maximum
