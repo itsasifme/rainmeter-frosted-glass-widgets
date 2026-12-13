@@ -19,7 +19,7 @@ Get-ChildItem "$stage\Skins" -Recurse -Include 'Anurati*' | Remove-Item -Force
 # VariableFiles keeps the values people changed in Settings.inc when they install a new version
 $rmskin = @"
 [rmskin]
-Name=Frosted Glass Widgets
+Name=FrostedGlass Widgets
 Author=Md. Asif Rahman
 Version=$Version
 MinimumRainmeter=4.5.0
