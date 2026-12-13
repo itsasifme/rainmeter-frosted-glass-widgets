@@ -1,6 +1,6 @@
 -- Uses the Anurati font for the day name when Anurati.otf is in @Resources\Fonts,
--- otherwise Comfortaa. Anurati is much wider, so each clock version gives its own sizes
--- for it (AnuratiShortSize and so on) that still fit WEDNESDAY.
+-- otherwise Bruno Ace, which comes with the widgets. Anurati is a little narrower, so each
+-- clock version gives its own sizes for it (AnuratiShortSize and so on) that still fit WEDNESDAY.
 function Initialize()
     local names = { 'Anurati.otf', 'Anurati-Regular.otf', 'Anurati.ttf' }
     for _, n in ipairs(names) do
