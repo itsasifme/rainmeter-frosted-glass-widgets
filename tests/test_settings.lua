@@ -89,7 +89,7 @@ test('first install: the file is marked as seen and copied, and every card loads
   eq(read(file), utf16('Units=\r\nFreshInstall=0'))
   eq(read(copy), read(file))
   local l = skin:find('!LoadLayout')
-  eq(#l, 1); eq(l[1][2], 'Frosted Glass')
+  eq(#l, 1); eq(l[1][2], 'FrostedGlass')
 end)
 
 test('an update loads no layout, so your cards stay as they are', function()
