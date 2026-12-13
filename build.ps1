@@ -24,8 +24,8 @@ Author=Md. Asif Rahman
 Version=$Version
 MinimumRainmeter=4.5.0
 MinimumWindows=10.0
-LoadType=Layout
-Load=Frosted Glass
+LoadType=Skin
+Load=FrostedGlass\Cards\Welcome\Welcome.ini
 VariableFiles=FrostedGlass\@Resources\Settings.inc
 "@
 [IO.File]::WriteAllText("$stage\RMSKIN.ini", $rmskin.Replace("`n", "`r`n").Replace("`r`r", "`r"), [Text.Encoding]::Unicode)
