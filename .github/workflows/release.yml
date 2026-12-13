@@ -13,7 +13,10 @@ jobs:
   release:
     runs-on: windows-latest
     steps:
+      # full history and tags, so the release notes can list the commits since the last tag
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       # run the same checks as the tests workflow, so a broken build is never released
       - uses: ilammy/msvc-dev-cmd@v1
@@ -32,10 +35,15 @@ jobs:
           $version = $env:GITHUB_REF_NAME.TrimStart('v')
           .\build.ps1 -Version $version
 
+      - name: Write the release notes
+        shell: powershell
+        run: .\.github\release-notes.ps1 -Tag $env:GITHUB_REF_NAME -Out dist\notes.md
+
+      # GitHub adds the Full Changelog link under the notes
       - name: Create the release
         shell: powershell
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $version = $env:GITHUB_REF_NAME.TrimStart('v')
-          gh release create $env:GITHUB_REF_NAME "dist\Frosted Glass Widgets $version.rmskin" --title $env:GITHUB_REF_NAME --generate-notes
+          gh release create $env:GITHUB_REF_NAME "dist\Frosted Glass Widgets $version.rmskin" --title $env:GITHUB_REF_NAME --notes-file dist\notes.md --generate-notes
