@@ -1,4 +1,4 @@
-# Builds dist\Frosted Glass Widgets <version>.rmskin, the file people double-click to install.
+# Builds dist\FrostedGlass-Widgets-<version>.rmskin, the file people double-click to install.
 param([string]$Version = '1.0.0')
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
@@ -6,7 +6,7 @@ Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $root  = $PSScriptRoot
 $dist  = Join-Path $root 'dist'
 $stage = Join-Path $dist 'stage'
-$out   = Join-Path $dist "Frosted Glass Widgets $Version.rmskin"
+$out   = Join-Path $dist "FrostedGlass-Widgets-$Version.rmskin"
 
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force $stage | Out-Null
