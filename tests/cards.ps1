@@ -140,7 +140,7 @@ foreach ($f in $files) {
 
 # every version is in the README, and the layout starts with the default version
 $readme = [IO.File]::ReadAllText("$repo\README.md")
-$layout = [IO.File]::ReadAllText("$repo\Layouts\Frosted Glass\Rainmeter.ini")
+$layout = [IO.File]::ReadAllText("$repo\Layouts\FrostedGlass\Rainmeter.ini")
 foreach ($dir in @(Get-ChildItem $cardsDir -Directory) + @(Get-Item "$skins\Clock")) {
     # Rainmeter numbers the versions in this order (a space sorts before the dot)
     $names = @(Get-ChildItem $dir.FullName -Filter *.ini | ForEach-Object Name)
