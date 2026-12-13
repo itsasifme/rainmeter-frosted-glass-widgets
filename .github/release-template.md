@@ -1,4 +1,4 @@
-## Frosted Glass {{TAG}}
+## FrostedGlass {{TAG}}
 
 Frosted glass widgets for Rainmeter on Windows 10 and 11. Each card blurs whatever is behind it, and each one is a separate skin you can move, hide or rearrange.
 
