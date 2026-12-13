@@ -23,6 +23,8 @@ Everything is read from your own PC, so nothing needs to be typed in by hand.
 2. Download `Frosted Glass Widgets x.x.x.rmskin` from the [Releases](../../releases) page.
 3. Double-click it and press **Install**.
 
+The first time, every card and the clock load. When you install a newer version later, your cards stay as you set them up: the same versions in the same places, with your settings kept.
+
 The cards line up on the right side of the screen, 16 px from the edge, and the clock sits at the top center. Drag any of them wherever you like. When you drop a card, it lines up with the edges of the other cards, keeps an even 8 px gap next to a nearby card, and keeps 16 px from the screen edges. When you switch a card to a taller or shorter version or turn its graph on or off, the cards under it move to keep the gaps even. Otherwise cards never move on their own. To put the cards back in their column, right-click any card and choose **Custom skin actions > Reset card positions**.
 
 ## Card versions
