@@ -1,5 +1,5 @@
 -- Right-click menu actions: change a setting in Settings.inc and refresh the widgets.
--- Every Frosted Glass skin is in the group FrostedGlass, so one refresh updates all of them.
+-- Every FrostedGlass skin is in the group FrostedGlass, so one refresh updates all of them.
 
 local CLOCK_12, CLOCK_24 = '%#I:%M %p', '%H:%M'
 -- never matches, so nothing is hidden. No brackets: !SetVariable reads (...) as a formula
@@ -101,7 +101,7 @@ function KeepSettings()
         writeBytes(copy, seen)
         -- the package loads only the Welcome card, so updates keep your cards as they are;
         -- on the very first install, load the layout with every card
-        SKIN:Bang('!LoadLayout', 'Frosted Glass')
+        SKIN:Bang('!LoadLayout', 'FrostedGlass')
     elseif action == 'restore' and SKIN:GetMeasure('MeasureKeepSettings') then
         -- every card loads at once: only the first one runs the restore
         local lock = copy .. '.lock'
