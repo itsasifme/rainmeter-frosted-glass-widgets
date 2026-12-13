@@ -31,7 +31,7 @@ Everything is read from your own PC, so there is nothing to type in.
 ## Install
 
 1. Install [Rainmeter](https://www.rainmeter.net/) 4.5 or newer.
-2. Download `Frosted Glass Widgets x.x.x.rmskin` from [Releases](../../releases) and double-click it.
+2. Download `FrostedGlass-Widgets-x.x.x.rmskin` from [Releases](../../releases) and double-click it.
 3. Press **Install**.
 
 The first install loads every card and the clock. Later updates keep your cards as they are (same versions, same places) and keep your settings. Rainmeter moves the old skin folder to `Skins\@Backup`, so anything you added yourself, like the Anurati font, is there.
@@ -118,7 +118,7 @@ The clock's day name uses [Bruno Ace](https://fonts.google.com/specimen/Bruno+Ac
 ```powershell
 .\tests\check.ps1           # all checks and tests
 luajit tests/run.lua        # only the Lua unit tests
-.\build.ps1 -Version 1.0.0  # writes dist\Frosted Glass Widgets 1.0.0.rmskin
+.\build.ps1 -Version 1.0.0  # writes dist\FrostedGlass-Widgets-1.0.0.rmskin
 ```
 
 `check.ps1` checks file encodings and line endings, that every variable is defined, that every setting and card version is in this README, and that nothing personal is in the files. For every card version (`tests\cards.ps1`) it checks the menu, measures, meters, window size, graph and layout. It also checks that your settings come back after an install (`tests\keep.ps1`) and runs the Lua tests when [LuaJIT](https://luajit.org/) or Lua 5.1 is installed. GitHub Actions runs it on every push.
