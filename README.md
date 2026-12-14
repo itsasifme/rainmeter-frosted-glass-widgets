@@ -138,7 +138,3 @@ The CPU card saves hardware facts (RAM type, cores, VRAM) once in `%TEMP%\Froste
 - Weather and city search from [Open-Meteo](https://open-meteo.com) (CC BY 4.0)
 - Public IP and provider from [ipinfo.io](https://ipinfo.io)
 - Weather icons drawn for this project
-
-## License
-
-MIT, see [LICENSE](LICENSE). The fonts keep their own licenses.
