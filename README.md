@@ -2,7 +2,7 @@
 
 # FrostedGlass
 
-[![tests](https://github.com/itsasifme/rainmeter-frosted-glass-widgets/actions/workflows/tests.yml/badge.svg)](https://github.com/itsasifme/rainmeter-frosted-glass-widgets/actions/workflows/tests.yml)
+[![Tests](https://github.com/itsasifme/rainmeter-frosted-glass-widgets/actions/workflows/tests.yml/badge.svg)](https://github.com/itsasifme/rainmeter-frosted-glass-widgets/actions/workflows/tests.yml)
 [![release](https://img.shields.io/github/v/release/itsasifme/rainmeter-frosted-glass-widgets)](../../releases/latest)
 [![Rainmeter](https://img.shields.io/badge/Rainmeter-4.5%2B-1e90ff)](https://www.rainmeter.net/)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)](#live-blur)
