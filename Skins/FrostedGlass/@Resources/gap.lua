@@ -6,8 +6,10 @@
 --   * an even margin from the screen edges
 -- Cards never move on load or refresh, only after you drag one, or when the card right above
 -- changes height (another version of it, a graph turned on, or the Apps card resizing), so the
--- gap stays even. Each card saves where it last saw the others, so this works across a refresh
--- too, like turning every graph on in Settings.inc and refreshing all cards at once.
+-- gap stays even. A card that moves wakes the others at once, so every card below it moves
+-- together instead of one a second, and no card covers the next while they catch up.
+-- Each card saves where it last saw the others, so this works across a refresh too, like
+-- turning every graph on in Settings.inc and refreshing all cards at once.
 
 local NAMES = { 'Welcome', 'Weather', 'CPU', 'GPU', 'Apps', 'Storage', 'Network' }
 local GAP = 8      -- gap between cards
@@ -22,6 +24,7 @@ function Initialize()
     dragged = false             -- true only after you move the card
     expectX, expectY = nil, nil -- where our own move will put the card
     followUntil = -1            -- while tick <= this, tell others we moved to follow a card
+    busy = false                -- true while Update runs, so a card waking us can't run it twice
     -- last known place of each other card, kept in a file so a refresh doesn't forget it
     local dir = SKIN:GetVariable('SETTINGSPATH')
     seenFile = dir and (dir .. 'FrostedGlass-Gap-' .. myName .. '.txt')
@@ -63,13 +66,20 @@ local function saveSeen()
     f:close()
 end
 
-local function broadcast(x, y, w, h)
+-- wake: also ask the other cards to check right away instead of at their next update,
+-- so a whole column follows a card at once rather than one card a second
+local function broadcast(x, y, w, h, wake)
     local pos = x .. ',' .. y .. ',' .. w .. ',' .. h
     -- ',f' = moved to follow the card above, so the card below should follow too
     if tick <= followUntil then pos = pos .. ',f' end
     for _, n in ipairs(NAMES) do
         if n ~= myName then
             SKIN:Bang('!SetVariable', 'Pos' .. myName, pos, root .. '\\Cards\\' .. n)
+        end
+    end
+    if wake then
+        for _, n in ipairs(NAMES) do
+            if n ~= myName then SKIN:Bang('!UpdateMeasure', 'MeasureGap', root .. '\\Cards\\' .. n) end
         end
     end
 end
@@ -173,14 +183,28 @@ function ResetColumn()
     SKIN:Bang('!SetWindowPosition', MARGIN .. 'R', y, '100%', '0%')
 end
 
+local step
+
 function Update()
+    -- another card woke this one while it was still busy, for example while it was waking
+    -- the others: nothing to do, and running again here would mix up its state
+    if busy then return 0 end
+    busy = true
+    local ok, err = pcall(step)
+    busy = false
+    if not ok then error(err) end
+    return 0
+end
+
+step = function()
     local x, y, w, h = SKIN:GetX(), SKIN:GetY(), SKIN:GetW(), SKIN:GetH()
     tick = tick + 1
 
-    -- where the card was loaded: never snap here, so cards stay put on refresh and login
+    -- where the card was loaded: never snap here, so cards stay put on refresh and login.
+    -- The size may be new (a graph turned on), so wake the cards below.
     if lastX == nil then
         lastX, lastY = x, y
-        broadcast(x, y, w, h)
+        broadcast(x, y, w, h, true)
         return 0
     end
 
@@ -191,7 +215,7 @@ function Update()
         else
             dragged = true
         end
-        broadcast(x, y, w, h)
+        broadcast(x, y, w, h, true)
         return 0
     end
     if tick % 5 == 0 then broadcast(x, y, w, h) end -- also reach cards loaded later
@@ -203,6 +227,8 @@ function Update()
             expectX, expectY = x, fy
             followUntil = tick + 3
             SKIN:Bang('!SetWindowPosition', x, fy, 0, 0)
+            -- tell the card below where this one is going now, so it moves at the same time
+            broadcast(x, fy, w, h, true)
         end
         return 0
     end
