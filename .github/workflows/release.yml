@@ -1,4 +1,4 @@
-name: release
+name: Release
 
 # Push a tag like v1.0.0 to build the .rmskin and attach it to a new release
 on:
