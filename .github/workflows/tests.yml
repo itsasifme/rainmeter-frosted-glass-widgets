@@ -1,4 +1,4 @@
-name: tests
+name: Tests
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
 
 jobs:
   check:
+    name: Skin checks and Lua tests
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
