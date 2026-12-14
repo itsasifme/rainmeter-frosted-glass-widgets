@@ -183,6 +183,79 @@ test('card not attached to the one above: no follow', function()
   skin.vars.PosCPU = '1691,226,213,153'; s.Update()
   eq(#skin:find('!SetWindowPosition'), 0)
 end)
+-- ---------- a whole column moving at once ----------
+
+-- Cards wired together like Rainmeter does: !SetVariable reaches the other card,
+-- !UpdateMeasure runs its script now, and !SetWindowPosition moves the card.
+local function column(list)
+  local cards = {}
+  for _, c in ipairs(list) do
+    local skin = mock.new({ vars = { ROOTCONFIG = 'CG', CURRENTCONFIG = 'CG\\Cards\\' .. c.name },
+      pos = { x = 1691, y = c.y, w = 213, h = c.h } })
+    cards[c.name] = { skin = skin, script = mock.load('gap.lua', skin) }
+  end
+  for _, card in pairs(cards) do
+    local record = card.skin.Bang
+    card.skin.Bang = function(self, ...)
+      record(self, ...)
+      local b = { ... }
+      local config = b[1] == '!UpdateMeasure' and b[3] or b[4]
+      local target = type(config) == 'string' and cards[config:match('([^\\]+)$')]
+      if b[1] == '!SetVariable' and target then target.skin.vars[b[2]] = tostring(b[3]) end
+      if b[1] == '!UpdateMeasure' and target then target.script.Update() end
+      if b[1] == '!SetWindowPosition' and b[5] == 0 then self.pos.x, self.pos.y = b[2], b[3] end
+    end
+  end
+  for _, c in ipairs(list) do cards[c.name].script.Initialize() end
+  for _ = 1, 2 do for _, c in ipairs(list) do cards[c.name].script.Update() end end
+  return cards
+end
+
+local COLUMN = {
+  { name = 'CPU', y = 226, h = 140 },
+  { name = 'GPU', y = 374, h = 94 },
+  { name = 'Storage', y = 476, h = 77 },
+  { name = 'Network', y = 561, h = 110 },
+}
+
+test('a card gets taller: every card below moves in the same moment', function()
+  local cards = column(COLUMN)
+  local cpu = cards.CPU
+  cpu.skin.pos.h = 186                       -- graph turned on, the card refreshes
+  cpu.script.Initialize(); cpu.script.Update()
+  eq(cards.GPU.skin.pos.y, 226 + 186 + 8, 'GPU')
+  eq(cards.Storage.skin.pos.y, 226 + 186 + 8 + 94 + 8, 'Storage')
+  eq(cards.Network.skin.pos.y, 226 + 186 + 8 + 94 + 8 + 77 + 8, 'Network')
+end)
+
+test('a card gets shorter: every card below moves up in the same moment', function()
+  local cards = column(COLUMN)
+  local cpu = cards.CPU
+  cpu.skin.pos.h = 110
+  cpu.script.Initialize(); cpu.script.Update()
+  eq(cards.GPU.skin.pos.y, 226 + 110 + 8, 'GPU')
+  eq(cards.Network.skin.pos.y, 226 + 110 + 8 + 94 + 8 + 77 + 8, 'Network')
+end)
+
+test('after moving together, the cards stay put', function()
+  local cards = column(COLUMN)
+  local cpu = cards.CPU
+  cpu.skin.pos.h = 186
+  cpu.script.Initialize(); cpu.script.Update()
+  local moves = #cards.Network.skin:find('!SetWindowPosition')
+  for _ = 1, 20 do for _, c in ipairs(COLUMN) do cards[c.name].script.Update() end end
+  eq(#cards.Network.skin:find('!SetWindowPosition'), moves, 'Network moved again')
+  eq(cards.Network.skin.pos.y, 226 + 186 + 8 + 94 + 8 + 77 + 8, 'Network')
+end)
+
+test('the regular "I am here" message does not wake the other cards', function()
+  local skin, s = card(10, 20)
+  s.Update()                                   -- loaded: wakes the others once
+  skin.bangs = {}
+  for _ = 1, 10 do s.Update() end
+  eq(#skin:find('!UpdateMeasure'), 0)
+end)
+
 -- ---------- keeping the gap across a refresh ----------
 
 test('saved card places read back the same', function()
