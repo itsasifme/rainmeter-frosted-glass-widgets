@@ -9,7 +9,7 @@ Frosted glass widgets for Rainmeter on Windows 10 and 11. Each card blurs whatev
 ### Install
 
 1. Install [Rainmeter](https://www.rainmeter.net/) 4.5 or newer.
-2. Download `{{FILE}}` below and double-click it.
+2. Download `{{FILE}}` below and open it.
 3. Press **Install**.
 
 Updating keeps your cards and settings as you left them.
