@@ -20,7 +20,7 @@ Get-ChildItem "$stage\Skins" -Recurse -Include 'Anurati*' | Remove-Item -Force
 $rmskin = @"
 [rmskin]
 Name=FrostedGlass Widgets
-Author=Md. Asif Rahman
+Author=Md Asif Rahman
 Version=$Version
 MinimumRainmeter=4.5.0
 MinimumWindows=10.0
